@@ -3,7 +3,11 @@ import { zipSync } from "fflate";
 
 const read = (path) => readFileSync(path, "utf8");
 const lock = JSON.parse(read("package-lock.json"));
-const notices = [read("LICENSE"), read("licenses/photos.txt")];
+const notices = [
+  read("LICENSE"),
+  read("licenses/character.txt"),
+  read("licenses/photos.txt"),
+];
 for (const [path, info] of Object.entries(lock.packages)) {
   if (!path || info.dev) continue;
   const name = path.split("node_modules/").at(-1);
@@ -50,7 +54,10 @@ const files = [
   ".gitignore",
   "Kitroom-prompts.md",
   "docs/preview.png",
-  "public/bunny.svg",
+  "public/tubuguai.png",
+  "public/tubuguai.webp",
+  "public/tubuguai-studio.webp",
+  "licenses/character.txt",
   "licenses/photos.txt",
 ];
 for (const folder of ["src", "scripts", "public/landscapes", "public/clips"]) {

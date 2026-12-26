@@ -137,11 +137,12 @@ footer a,
 }
 .brand img {
   width: 49px;
-  transform: rotate(-6deg);
+  height: auto;
+  filter: drop-shadow(0 1px 2px #86204a20);
   transition: transform 0.25s ease;
 }
 .brand:hover img {
-  transform: rotate(8deg);
+  transform: rotate(-6deg);
 }
 .top nav {
   height: 100%;
@@ -254,7 +255,9 @@ footer a:hover,
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  background: linear-gradient(105deg, var(--hero) 30%, var(--rose));
+  background:
+    radial-gradient(ellipse 29% 88% at 73% 64%, #f289b33b, transparent),
+    linear-gradient(105deg, var(--hero) 30%, var(--rose));
   border-radius: 26px;
   margin: 24px 0;
   padding: 32px 4%;
@@ -271,20 +274,15 @@ footer a:hover,
   mask-image: linear-gradient(100deg, transparent 35%, black 90%);
 }
 .mascot {
-  height: 98%;
-  width: 48%;
-  right: 1.7%;
-  top: 2%;
   position: absolute;
   z-index: -1;
-}
-.floating-heart {
-  animation: bob 3.2s ease-in-out infinite;
-}
-@keyframes bob {
-  50% {
-    transform: translateY(-5px);
-  }
+  object-fit: contain;
+  width: 46%;
+  height: 92%;
+  right: 3%;
+  top: 4%;
+  pointer-events: none;
+  filter: drop-shadow(0 6px 8px #9e325c20);
 }
 h1 {
   font-family: ui-rounded, "PingFang SC", "Microsoft YaHei", sans-serif;
@@ -1055,7 +1053,7 @@ pre {
     top: auto;
     bottom: 62px;
     height: 104px;
-    right: -1%;
+    right: 0;
   }
   .search {
     width: 100%;
@@ -1195,7 +1193,7 @@ pre {
   .mascot {
     height: 86px;
     bottom: 64px;
-    right: -1%;
+    right: 0;
   }
   .heading p {
     font-size: 12px;

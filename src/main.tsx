@@ -28,7 +28,6 @@ import {
 } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { catalog, groups, libraries, type Item } from "./workbench/catalog";
-import { Mascot } from "./workbench/Mascot";
 import "./components/kit.css";
 import "./effects/effects.css";
 import "./workbench/ui.css";
@@ -424,7 +423,10 @@ export default function App() {
           <code>npm ci && npm run dev</code>
           <CopyButton value="npm ci && npm run dev" />
         </div>
-        <p>工作台代码使用 MIT 许可。第三方库和图片按各自许可使用。</p>
+        <p>
+          工作台代码使用 MIT
+          许可。兔不乖的角色形象、头像和插画不在代码许可范围内。第三方库和图片按各自许可使用。
+        </p>
         <a href={notices} target="_blank" rel="noreferrer">
           第三方许可声明 <ArrowUpRight size={15} />
         </a>
@@ -524,7 +526,7 @@ function App() {
             className="brand"
             onClick={() => view(false)}
           >
-            <img src={asset("bunny.svg")} alt="" />
+            <img src={asset("tubuguai.webp")} width={49} height={49} alt="" />
             兔不乖
           </button>
           <nav aria-label="主导航">
@@ -570,7 +572,14 @@ function App() {
       </div>
       <main className="shell">
         <section className="heading">
-          <Mascot logo={asset("bunny.svg")} />
+          <img
+            className="mascot"
+            src={asset("tubuguai-studio.webp")}
+            alt="兔不乖正在用粉色笔记本电脑写代码"
+            width={1050}
+            height={659}
+            fetchPriority="high"
+          />
           <h1>
             {favorites ? (
               "我的收藏"

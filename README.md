@@ -102,4 +102,4 @@ Command 使用 cmdk，Sonner 使用 sonner，Calendar 使用 react-day-picker，
 
 ## 许可
 
-工作台原创代码采用 [MIT](LICENSE)。项目以 npm 依赖集成上游库，未合并上游仓库历史。在线版提供[依赖版本与许可清单](https://sylvia-zhuojia.github.io/kitroom/THIRD_PARTY_NOTICES.txt)。轮播用图适用 [Unsplash License](licenses/photos.txt)。分发构建产物时请保留许可文件。
+工作台原创代码采用 [MIT](LICENSE)。[兔不乖角色形象与插画](licenses/character.txt) 不包含在代码许可中。项目以 npm 依赖集成上游库，未合并上游仓库历史。在线版提供[依赖版本与许可清单](https://sylvia-zhuojia.github.io/kitroom/THIRD_PARTY_NOTICES.txt)。轮播用图适用 [Unsplash License](licenses/photos.txt)。分发构建产物时请保留许可文件。

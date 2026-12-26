@@ -8,7 +8,9 @@ const css = html.match(/<link [^>]*href="\.\/([^"]+\.css)"[^>]*>/);
 if (!js || !css) throw Error("Expected one script and one stylesheet");
 const code = bytes(js[1]).toString();
 const embedded = {
-  "bunny.svg": data("bunny.svg", "image/svg+xml"),
+  "tubuguai.png": data("tubuguai.png", "image/png"),
+  "tubuguai.webp": data("tubuguai.webp", "image/webp"),
+  "tubuguai-studio.webp": data("tubuguai-studio.webp", "image/webp"),
   "kitroom.zip": data("kitroom.zip", "application/zip"),
   notices: bytes("THIRD_PARTY_NOTICES.txt").toString(),
 };
@@ -32,7 +34,7 @@ html = html.replace(
     "</script></head>",
 );
 html = html
-  .replace("./bunny.svg", data("bunny.svg", "image/svg+xml"))
+  .replace("./tubuguai.png", data("tubuguai.png", "image/png"))
   .replace(css[0], () => "<style>" + bytes(css[1]) + "</style>")
   .replace(
     js[0],
