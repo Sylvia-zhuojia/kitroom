@@ -1,10 +1,10 @@
-# Kitroom 开源组件工作台
+# 兔不乖的组件工作台
 
 [打开在线工作台](https://sylvia-zhuojia.github.io/kitroom/) · [浏览 100 条提示词](Kitroom-prompts.md) · [下载源码](https://sylvia-zhuojia.github.io/kitroom/kitroom.zip)
 
 浏览 11 个开源库的 100 段交互演示视频。点开视频即可试用真实组件、复制 AI 提示词或查看 React、TypeScript 和 CSS 代码。收藏、布局和主题保存在本机浏览器中。项目没有后端或统计脚本。
 
-![Kitroom 工作台预览](docs/preview.png)
+![兔不乖的组件工作台预览](docs/preview.png)
 
 ## 把效果交给编程助手
 

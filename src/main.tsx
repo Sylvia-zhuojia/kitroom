@@ -28,6 +28,7 @@ import {
 } from "lucide-react";
 import { toast, Toaster } from "sonner";
 import { catalog, groups, libraries, type Item } from "./workbench/catalog";
+import { Mascot } from "./workbench/Mascot";
 import "./components/kit.css";
 import "./effects/effects.css";
 import "./workbench/ui.css";
@@ -434,7 +435,7 @@ export default function App() {
 
 function exportPrompts(items: Item[]) {
   const markdown = [
-    "# Kitroom · " + items.length + " 个交互效果",
+    "# 兔不乖的组件工作台 · " + items.length + " 个交互效果",
     ...items.map(
       ({ title, lib, prompt }) => "## " + title + " · " + lib + "\n\n" + prompt,
     ),
@@ -443,7 +444,7 @@ function exportPrompts(items: Item[]) {
     new Blob([markdown], { type: "text/markdown;charset=utf-8" }),
   );
   const a = document.createElement("a");
-  a.download = "Kitroom-prompts-" + items.length + ".md";
+  a.download = "兔不乖的组件工作台-提示词-" + items.length + ".md";
   a.href = url;
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 30000);
@@ -518,14 +519,18 @@ function App() {
       <Toaster theme={dark ? "dark" : "light"} position="bottom-center" />
       <div className="top">
         <div className="shell">
-          <button className="brand" onClick={() => view(false)}>
-            <img src={asset("logo.svg")} alt="" />
-            Kitroom
+          <button
+            aria-label="兔不乖的组件工作台"
+            className="brand"
+            onClick={() => view(false)}
+          >
+            <img src={asset("bunny.svg")} alt="" />
+            兔不乖
           </button>
-          <nav>
+          <nav aria-label="主导航">
             <button aria-pressed={!favorites} onClick={() => view(false)}>
               <Layers />
-              效果库
+              组件库
             </button>
             <button aria-pressed={favorites} onClick={() => view(true)}>
               <Star />
@@ -565,16 +570,32 @@ function App() {
       </div>
       <main className="shell">
         <section className="heading">
+          <Mascot logo={asset("bunny.svg")} />
           <h1>
-            {favorites ? "我的收藏" : "组件工作台"}
-            <span>{visible.length}</span>
+            {favorites ? (
+              "我的收藏"
+            ) : (
+              <>
+                <em>兔不乖</em>的组件工作台
+              </>
+            )}
           </h1>
+          <p>
+            {favorites ? (
+              "收藏的效果保存在当前浏览器，随时回来试用。"
+            ) : (
+              <>
+                {libraries.length} 个开源库，{catalog.length} 种效果。
+                <span>点开试用，复制提示词给 AI。</span>
+              </>
+            )}
+          </p>
           <label className="search">
             <Search size={18} />
             <input
               ref={input}
               type="text"
-              placeholder="搜索效果、组件或库名…"
+              placeholder="搜组件、效果或库名，比如「数字动画」"
               aria-label="搜索组件"
               value={query}
               onChange={(e) => search(e.target.value)}
@@ -597,7 +618,7 @@ function App() {
           </label>
         </section>
         <section className="bar">
-          <div className="filters">
+          <div className="filters" role="group" aria-label="按效果分类">
             {groups.map((name, i) => (
               <button
                 key={name}
@@ -605,6 +626,9 @@ function App() {
                 onClick={() => setGroup(i)}
               >
                 {name}
+                {i === group && (
+                  <small aria-live="polite">{visible.length}</small>
+                )}
               </button>
             ))}
           </div>
@@ -683,6 +707,7 @@ function App() {
                   )}
                   <button
                     className="icon star"
+                    title={starred ? "取消收藏" : "收藏"}
                     aria-label={(starred ? "取消收藏" : "收藏") + title}
                     aria-pressed={starred}
                     onClick={toggle}
@@ -727,7 +752,8 @@ function App() {
         )}
         <footer>
           <span>
-            Kitroom · {catalog.length} 个效果 · {libraries.length} 个组件库
+            兔不乖的组件工作台 · {catalog.length} 个效果 · {libraries.length}{" "}
+            个组件库
           </span>
           <a href={notices} target="_blank" rel="noreferrer">
             开源许可 <ArrowUpRight size={14} />

@@ -50,7 +50,7 @@ const files = [
   ".gitignore",
   "Kitroom-prompts.md",
   "docs/preview.png",
-  "public/logo.svg",
+  "public/bunny.svg",
   "licenses/photos.txt",
 ];
 for (const folder of ["src", "scripts", "public/landscapes", "public/clips"]) {
