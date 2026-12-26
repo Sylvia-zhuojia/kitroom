@@ -20,6 +20,10 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 
+兔不乖角色形象与插画
+
+本项目的 MIT 许可适用于代码。兔不乖的角色设计、头像、首页插画以及截图中的相应形象不包含在代码许可中，相关权利由原权利人保留。
+
 Kitroom carousel demo photos — Unsplash License
 https://unsplash.com/license
 These photographs are for the carousel example and are excluded from the
