@@ -1,0 +1,9 @@
+node_modules/
+dist/
+public/kitroom.zip
+.DS_Store
+.env*
+*.log
+public/THIRD_PARTY_NOTICES.txt
+licenses/embla.txt
+site/

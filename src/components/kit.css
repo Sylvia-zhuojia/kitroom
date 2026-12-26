@@ -1,0 +1,545 @@
+/* Shared preview controls */
+:where(
+  .kr-notice,
+  .kr-trigger,
+  .kr-palette,
+  .kr-otp,
+  .kr-counter,
+  .kr-carousel,
+  .kr-sort,
+  .kr-calendar,
+  .kr-drop,
+  .kr-table,
+  .kr-tip
+) {
+  --ink: #20212d;
+  --mute: #838493;
+  --line: #00000012;
+  --accent: #7651f5;
+  --shadow: 0 9px 22px -7px #25214122, 0 2px 4px #251b510a, 0 0 0 1px #1e073708;
+  font:
+    14px/1.45 -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    "PingFang SC",
+    sans-serif;
+  color: var(--ink);
+  box-sizing: border-box;
+  text-align: left;
+}
+:where([class^="kr-"]) * {
+  box-sizing: border-box;
+}
+:is(.kr-notice, .kr-carousel, .kr-sort, .kr-otp, .kr-drop, .kr-table) button,
+button.kr-trigger,
+button.kr-counter {
+  appearance: none;
+  border: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0;
+  background: transparent;
+}
+button.kr-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  border-radius: 10px;
+  background: white;
+  padding: 11px 18px;
+  box-shadow: var(--shadow);
+  font-weight: 500;
+}
+
+/* @component Notice */
+.kr-notify {
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  width: 100%;
+}
+.kr-notify > section {
+  position: absolute;
+}
+.kr-notice {
+  position: relative;
+  width: min(76%, 280px);
+  display: flex;
+  align-items: center;
+  background: white;
+  border-radius: 14px;
+  box-shadow: var(--shadow);
+  margin-bottom: 16px;
+}
+.kr-notice:before,
+.kr-notice:after {
+  content: "";
+  position: absolute;
+  inset: 14px 11px -10px;
+  background: #ffffffbf;
+  border-radius: 14px;
+  box-shadow: 0 4px 10px #56478314;
+  z-index: -1;
+}
+.kr-notice:after {
+  inset: 18px 21px -19px;
+  background: #ffffff82;
+  z-index: -2;
+}
+.kr-notice button:first-child {
+  display: flex;
+  flex: 1;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+  padding: 18px 0 18px 18px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: #777780;
+}
+.kr-notice i {
+  display: grid;
+  place-items: center;
+  background: #21bc80;
+  border-radius: 50%;
+  color: white;
+  width: 25px;
+  height: 25px;
+}
+.kr-notice strong {
+  display: block;
+  font-size: 14px;
+  color: var(--ink);
+  margin-bottom: 2px;
+}
+.kr-notice button + button {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  color: #9696a3;
+  align-self: flex-start;
+  margin-top: 6px;
+}
+.kr-notice button + button:hover {
+  color: black;
+}
+
+/* @component Palette */
+.kr-palette {
+  width: min(75%, 270px);
+  background: white;
+  border-radius: 13px;
+  box-shadow: var(--shadow);
+  font-size: 12px;
+}
+.kr-palette > div:not([cmdk-list]),
+.kr-palette [cmdk-item] {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+.kr-palette > div:not([cmdk-list]) {
+  border-bottom: 1px solid var(--line);
+  padding: 11px 13px;
+  color: var(--mute);
+}
+.kr-palette input {
+  appearance: none;
+  font: inherit;
+  background: none;
+  flex: 1;
+  border: none;
+  outline: none;
+  color: var(--ink);
+  min-width: 0;
+  padding: 0;
+}
+.kr-palette input::placeholder {
+  color: #90929e;
+}
+.kr-palette kbd {
+  border: 1px solid var(--line);
+  padding: 1px 4px;
+  font: 10px/1.4 sans-serif;
+  border-radius: 4px;
+  color: #9398a4;
+}
+.kr-palette [cmdk-list] {
+  padding: 5px;
+  min-height: 106px;
+}
+.kr-palette [cmdk-item] {
+  border-radius: 6px;
+  height: 32px;
+  cursor: pointer;
+  padding: 0 9px;
+}
+.kr-palette [cmdk-item] svg:first-child {
+  color: #646a7b;
+}
+.kr-palette [cmdk-item] > :last-child {
+  margin-left: auto;
+  font-size: 11px;
+  color: #9196a1;
+}
+.kr-palette:not(:has([data-selected="true"])) [cmdk-item]:first-child,
+.kr-palette [cmdk-item][data-selected="true"] {
+  background: #f1f3f8;
+}
+.kr-palette [cmdk-empty] {
+  padding: 16px;
+  text-align: center;
+}
+
+/* @component Passcode */
+.kr-otp {
+  position: relative;
+  width: min(84%, 302px);
+}
+.kr-digits {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.25%;
+}
+.kr-digits span {
+  background: white;
+  flex: 1;
+  aspect-ratio: 0.78;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  box-shadow:
+    0 2px 5px #3815340c,
+    0 0 0 1px #6b3e7314;
+  font: 600 22px/1 system-ui;
+}
+.kr-digits span:nth-child(3) {
+  margin-right: 7%;
+  position: relative;
+}
+.kr-digits span:nth-child(3):after {
+  content: "";
+  position: absolute;
+  left: calc(100% + 23%);
+  width: 26%;
+  height: 2px;
+  border-radius: 2px;
+  background: #b5a8b1;
+}
+.kr-digits span.current {
+  box-shadow:
+    0 0 0 2px var(--accent),
+    0 0 0 5px #9060f521;
+}
+.kr-digits .current:empty:before {
+  content: "";
+  height: 45%;
+  width: 2px;
+  background: var(--accent);
+}
+.kr-otp button {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--accent);
+  font-size: 12px;
+}
+
+/* @component Counter */
+button.kr-counter {
+  width: min(70%, 255px);
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.kr-counter > span {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: center;
+}
+.kr-counter number-flow-react {
+  font:
+    650 clamp(30px, 3.3vw, 44px)/1.2 -apple-system,
+    BlinkMacSystemFont,
+    system-ui;
+  letter-spacing: -0.045em;
+}
+.kr-counter small {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #058b61;
+  font-size: 12px;
+  font-weight: 600;
+  background: #32c58921;
+  border-radius: 20px;
+  padding: 4px 8px;
+}
+.kr-counter > svg {
+  display: block;
+  color: #17b589;
+  width: 100%;
+  margin-top: 2px;
+}
+
+/* @component Carousel */
+.kr-carousel {
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+  max-width: 510px;
+}
+.kr-carousel > div:first-child {
+  overflow: hidden;
+}
+.kr-track {
+  display: flex;
+  touch-action: pan-y pinch-zoom;
+  cursor: grab;
+}
+.kr-track:active {
+  cursor: grabbing;
+}
+.kr-track > div {
+  flex: 0 0 69%;
+  padding: 0 5px;
+  min-width: 0;
+}
+.kr-track img {
+  display: block;
+  user-select: none;
+  width: 100%;
+  object-fit: cover;
+  border-radius: 12px;
+  height: clamp(124px, 12vw, 166px);
+}
+.kr-carousel > button {
+  position: absolute;
+  top: calc(50% - 12px);
+  width: 28px;
+  height: 28px;
+  background: #fffffff2;
+  color: #333;
+  display: grid;
+  place-items: center;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  box-shadow: 0 2px 6px #20182520;
+  left: calc(15.5% - 9px);
+}
+.kr-carousel > button + button {
+  left: auto;
+  right: calc(15.5% - 9px);
+}
+.kr-carousel > div:last-child {
+  height: 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+.kr-carousel > div:last-child button {
+  display: grid;
+  place-items: center;
+  width: 16px;
+  height: 15px;
+}
+.kr-carousel > div:last-child button:after {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 6px;
+  background: #c2c3d2;
+}
+.kr-carousel > div:last-child button[aria-pressed="true"]:after {
+  background: var(--accent);
+  width: 15px;
+}
+.kr-carousel > div:last-child button[aria-pressed="true"] {
+  width: 21px;
+}
+
+/* @component SortList */
+.kr-sort {
+  width: min(66%, 248px);
+  display: grid;
+  gap: 8px;
+  position: relative;
+  right: 6px;
+}
+.kr-sort > div {
+  position: relative;
+}
+.kr-sort button {
+  touch-action: none;
+  cursor: grab;
+  display: flex;
+  gap: 10px;
+  border-radius: 10px;
+  padding: 0 14px;
+  align-items: center;
+  background: white;
+  box-shadow:
+    0 2px 4px #64462109,
+    0 0 0 1px #64462110;
+  font-size: 13px;
+  font-weight: 500;
+  width: 100%;
+  height: 44px;
+}
+.kr-sort button > svg:first-child {
+  color: #a6a6af;
+}
+.kr-sort button:active {
+  cursor: grabbing;
+}
+.kr-sort button.raised {
+  transform: translateX(14px) rotate(-3deg);
+  box-shadow:
+    0 7px 14px #3925571c,
+    0 0 0 1.5px #976ffa;
+}
+
+/* @component Calendar */
+.kr-calendar {
+  padding: 9px 17px;
+  background: white;
+  box-shadow: var(--shadow);
+  border-radius: 11px;
+}
+.kr-calendar .rdp-root {
+  --rdp-accent-color: #7854eb;
+  --rdp-day-width: 31px;
+  --rdp-day-height: 22px;
+  --rdp-day_button-width: 28px;
+  --rdp-day_button-height: 22px;
+  --rdp-nav-height: 26px;
+  --rdp-nav_button-width: 27px;
+  --rdp-nav_button-height: 26px;
+  --rdp-weekday-padding: 3px 0;
+  --rdp-selected-border: none;
+  font-size: 12px;
+}
+.kr-calendar .rdp-day_button {
+  font-size: 11px;
+}
+.kr-calendar .rdp-selected .rdp-day_button {
+  background: var(--rdp-accent-color);
+  color: white;
+  border-radius: 7px;
+}
+.kr-calendar svg {
+  width: 16px;
+}
+.kr-calendar .rdp-caption_label {
+  font-size: 13px;
+}
+
+/* @component DropArea */
+.kr-drop {
+  width: min(75%, 282px);
+}
+.kr-drop > div {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  padding: 28px 14px;
+  background: #ffffff91;
+  color: #5478df;
+  border: 1.5px dashed #87a8eb;
+  border-radius: 13px;
+  position: relative;
+  cursor: pointer;
+}
+.kr-drop strong {
+  color: #3c465f;
+  font-size: 13px;
+  max-width: 195px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.kr-drop small {
+  color: #7e859f;
+}
+.kr-drop button {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+}
+
+/* @component DataTable */
+.kr-table {
+  border-spacing: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  box-shadow: var(--shadow);
+  width: min(83%, 315px);
+  font-size: 12px;
+}
+.kr-table th,
+.kr-table td {
+  padding: 10px 12px;
+  white-space: nowrap;
+}
+.kr-table th {
+  background: #f9f9fc;
+  font-weight: 500;
+  color: #707685;
+}
+.kr-table td {
+  border-top: 1px solid #f0f1f6;
+}
+.kr-table button {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.kr-table span {
+  font-size: 11px;
+  padding: 3px 6px;
+  border-radius: 5px;
+  background: #f0f0f5;
+  color: #707685;
+}
+.kr-table [data-state="进行中"] {
+  color: #634ce4;
+  background: #eeebff;
+}
+.kr-table [data-state="已完成"] {
+  color: #138c61;
+  background: #ddfaee;
+}
+
+/* @component Tooltip */
+.kr-tip {
+  margin-top: 26px;
+}
+.kr-tip > div {
+  font-size: 12px;
+  background: #242532;
+  color: white;
+  padding: 7px 12px;
+  border-radius: 7px;
+  z-index: 3;
+  white-space: nowrap;
+}
+.kr-tip > div:after {
+  content: "";
+  width: 9px;
+  height: 9px;
+  background: inherit;
+  transform: rotate(45deg);
+  position: absolute;
+  left: calc(50% - 4px);
+  bottom: -4px;
+}
+.kr-tip [data-side="bottom"]:after {
+  bottom: auto;
+  top: -4px;
+}

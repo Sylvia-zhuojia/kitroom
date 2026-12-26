@@ -1,0 +1,8 @@
+Kitroom carousel demo photos — Unsplash License
+https://unsplash.com/license
+These photographs are for the carousel example and are excluded from the
+Kitroom MIT license. See the Unsplash License for usage and resale terms.
+
+peaks.jpg  https://images.unsplash.com/photo-1506905925346-21bda4d32df4
+lake.jpg   https://images.unsplash.com/photo-1470770841072-f978cf4d019e
+dunes.jpg  https://images.unsplash.com/photo-1509316785289-025f5b846b35

@@ -1,0 +1,41 @@
+{
+  "name": "kitroom-ui",
+  "version": "1.0.0",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "predev": "node scripts/prepare.mjs",
+    "dev": "vite",
+    "build": "tsc --noEmit && node scripts/prepare.mjs && vite build && node scripts/offline.mjs",
+    "preview": "vite preview",
+    "format": "prettier --write src scripts vite.config.ts",
+    "check:deps": "node scripts/check-deps.mjs",
+    "build:pages": "tsc --noEmit && node scripts/prepare.mjs && vite build --mode pages && node scripts/pages.mjs"
+  },
+  "dependencies": {
+    "@dnd-kit/react": "0.5.4",
+    "@floating-ui/react": "0.27.20",
+    "@number-flow/react": "0.6.2",
+    "@tanstack/react-table": "9.3.8",
+    "cmdk": "1.1.1",
+    "embla-carousel-react": "8.6.0",
+    "input-otp": "1.5.0",
+    "lucide-react": "1.96.0",
+    "radix-ui": "1.10.0",
+    "react": "19.3.1",
+    "react-day-picker": "10.0.3",
+    "react-dom": "19.3.1",
+    "react-dropzone": "20.2.3",
+    "sonner": "2.0.8"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fflate": "^0.8.4",
+    "prettier": "^3.10.3",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  }
+}
