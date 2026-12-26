@@ -101,3 +101,7 @@ colors|主题色选择器|使用色块切换预览主题。|横排圆形主题�
 density|列表密度切换|按紧凑、标准、宽松改变行距。|分段选择器控制列表密度，在紧凑、标准、宽松三档间切换，列表内边距同步平滑调整，文字大小固定。
 view|卡片列表切换|点击切换项目布局。|使用互斥图标按钮在网格卡片和纵向列表之间切换。两种模式共用相同数据，项目顺序和选中项不丢失。`,
 };
+
+export function effectKey(family: string, preset: string) {
+  return preset === "base" ? family : family + "-" + preset;
+}

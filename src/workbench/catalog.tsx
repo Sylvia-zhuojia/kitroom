@@ -21,7 +21,7 @@ const files = import.meta.glob<string>("../components/*.tsx", {
   eager: true,
 });
 export const groups = ["全部", "反馈提示", "输入选择", "数据展示", "交互操作"];
-import { presets } from "./effects";
+import { presets, effectKey } from "./effects";
 import extra from "../effects/effects.css?raw";
 import type { ComponentType } from "react";
 const sources = import.meta.glob<string>("../effects/*.tsx", {
@@ -141,7 +141,7 @@ const families = items.map(([family, category, lib, group, deps, Icon]) =>
   presets[family].split("\n").map((line) => {
     const [preset, title, hint, effect] = line.split("|");
     const basic = preset === "base";
-    const key = basic ? family : family + "-" + preset;
+    const key = effectKey(family, preset);
     const path = "../effects/" + family + ".tsx";
     const code = basic
       ? files["../components/" + family + ".tsx"]

@@ -53,7 +53,7 @@ const files = [
   "public/logo.svg",
   "licenses/photos.txt",
 ];
-for (const folder of ["src", "scripts", "public/landscapes"]) {
+for (const folder of ["src", "scripts", "public/landscapes", "public/clips"]) {
   for (const file of readdirSync(folder, {
     recursive: true,
     withFileTypes: true,
@@ -61,7 +61,7 @@ for (const folder of ["src", "scripts", "public/landscapes"]) {
     if (
       file.isFile() &&
       !file.name.startsWith(".") &&
-      /\.(tsx?|mjs|css|jpg)$/.test(file.name)
+      /\.(tsx?|mjs|css|jpg|mp4|webp)$/.test(file.name)
     )
       files.push(file.parentPath + "/" + file.name);
   }

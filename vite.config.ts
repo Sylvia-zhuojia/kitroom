@@ -1,11 +1,27 @@
 import { defineConfig } from "vite";
 import react from "@vitejs/plugin-react";
-import { readFileSync } from "node:fs";
+import { presets, effectKey } from "./src/workbench/effects.ts";
+import { readFileSync, statSync } from "node:fs";
 const { dependencies } = JSON.parse(
   readFileSync(new URL("./package.json", import.meta.url), "utf8"),
 );
 
-export default defineConfig(({ mode }) => {
+function verifyClips() {
+  for (const [family, block] of Object.entries(presets)) {
+    for (const line of block.split("\n")) {
+      const key = effectKey(family, line.split("|")[0]);
+      for (const ext of ["mp4", "webp"]) {
+        const path = "public/clips/" + key + "." + ext;
+        const file = statSync(path, { throwIfNoEntry: false });
+        if (!file?.isFile() || !file.size)
+          throw Error("Missing preview: " + path);
+      }
+    }
+  }
+}
+
+export default defineConfig(({ mode, command }) => {
+  if (command === "build") verifyClips();
   const pages = mode === "pages";
   return {
     base: "./",

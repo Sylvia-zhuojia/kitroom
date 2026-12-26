@@ -17,6 +17,8 @@ import {
   List,
   CodeXml,
   Maximize2,
+  Play,
+  Pause,
   Copy,
   Check,
   RotateCcw,
@@ -75,6 +77,96 @@ function Preview({ item }: { item: Item }) {
     </div>
   );
 }
+function Clip({
+  item,
+  autoplay,
+  suspended,
+  open,
+  list,
+}: {
+  item: Item;
+  autoplay: boolean;
+  suspended: boolean;
+  open: () => void;
+  list: boolean;
+}) {
+  const box = useRef<HTMLDivElement>(null);
+  const player = useRef<HTMLVideoElement>(null);
+  const [near, setNear] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [playing, setPlaying] = useState(autoplay);
+  const [failed, setFailed] = useState(false);
+  const path = "clips/" + item.key;
+  const active = visible && !suspended && playing;
+  useEffect(() => setPlaying(autoplay), [autoplay]);
+  useEffect(() => {
+    // Only keep a decoder near the viewport. Prefetch the still before scrolling in.
+    const nearby = new IntersectionObserver(
+      ([entry]) => setNear(entry.isIntersecting),
+      { rootMargin: "400px 0px" },
+    );
+    const onscreen = new IntersectionObserver(([entry]) =>
+      setVisible(entry.isIntersecting),
+    );
+    nearby.observe(box.current!);
+    onscreen.observe(box.current!);
+    return () => {
+      nearby.disconnect();
+      onscreen.disconnect();
+    };
+  }, []);
+  useEffect(() => {
+    const video = player.current;
+    if (!video || !active) return;
+    let current = true;
+    video.play().catch((error) => {
+      if (current && error.name !== "AbortError") setPlaying(false);
+    });
+    return () => {
+      current = false;
+      video.pause();
+    };
+  }, [active, near, failed]);
+  return (
+    <div ref={box} className={"demo " + item.family}>
+      <button className="watch" onClick={open} aria-label={"试用" + item.title}>
+        {near &&
+          (failed ? (
+            <img alt="" src={asset(path + ".webp")} />
+          ) : (
+            <video
+              ref={player}
+              aria-hidden="true"
+              poster={asset(path + ".webp")}
+              src={asset(path + ".mp4")}
+              muted
+              loop
+              playsInline
+              autoPlay={active}
+              preload="none"
+              onError={() => setFailed(true)}
+            />
+          ))}
+        {!list && (
+          <span className="expand">
+            <Maximize2 /> 试用
+          </span>
+        )}
+      </button>
+      {!failed && (
+        <button
+          className="clip-toggle icon"
+          data-paused={!playing}
+          aria-label={(playing ? "暂停视频 · " : "播放视频 · ") + item.title}
+          onClick={() => setPlaying(!playing)}
+        >
+          {playing ? <Pause /> : <Play />}
+        </button>
+      )}
+    </div>
+  );
+}
+
 function Modal({
   title,
   close,
@@ -296,8 +388,8 @@ function Guide({ close }: { close: () => void }) {
         </p>
         <h3>试用组件</h3>
         <p>
-          直接操作卡片，或点击组件名称打开大图预览。按 ⌘ K 或 Ctrl K
-          搜索组件，点击星标收藏到当前浏览器。
+          卡片静音循环播放操作演示。点击视频或名称即可试用真实组件。用「暂停全部」统一暂停，或点视频左上角单独控制。系统开启减少动态效果时默认暂停。按
+          ⌘ K 或 Ctrl K 搜索组件，点击星标收藏到当前浏览器。
         </p>
         <h3>选择框架</h3>
         <p>
@@ -358,6 +450,15 @@ function exportPrompts(items: Item[]) {
 }
 
 function App() {
+  const [autoplay, setAutoplay] = useState(
+    () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches,
+  );
+  const [hidden, setHidden] = useState(document.hidden);
+  useEffect(() => {
+    const update = () => setHidden(document.hidden);
+    document.addEventListener("visibilitychange", update);
+    return () => document.removeEventListener("visibilitychange", update);
+  }, []);
   const [dark, setDark] = useSaved("dark", false);
   const [list, setList] = useSaved("list", false);
   const [stars, save] = useSaved<string[]>("stars", []);
@@ -525,6 +626,15 @@ function App() {
             </select>
             <ChevronDown size={15} />
           </label>
+          <button
+            className="playback action"
+            onClick={() => setAutoplay(!autoplay)}
+            aria-label={autoplay ? "暂停全部视频" : "播放全部视频"}
+            title={autoplay ? "暂停全部视频" : "播放全部视频"}
+          >
+            {autoplay ? <Pause /> : <Play />}
+            <span>{autoplay ? "暂停全部" : "播放全部"}</span>
+          </button>
           <div className="switch">
             <button
               aria-label="网格视图"
@@ -544,7 +654,7 @@ function App() {
         </section>
         <div className={list ? "list" : "grid"}>
           {visible.map((item) => {
-            const { key, title, lib, Icon } = item;
+            const { key, title, lib } = item;
             const starred = stars.includes(key);
             function toggle() {
               save(starred ? stars.filter((k) => k !== key) : [...stars, key]);
@@ -556,32 +666,13 @@ function App() {
             const open = () => setDetail({ item, initial: "预览" });
             return (
               <article key={key}>
-                {list ? (
-                  <button
-                    onClick={open}
-                    aria-label={"预览" + title}
-                    className={"symbol " + item.family}
-                  >
-                    <Icon />
-                  </button>
-                ) : (
-                  <div
-                    className="demo"
-                    onClick={(e) => {
-                      if ((e.target as Element).classList.contains("canvas"))
-                        open();
-                    }}
-                  >
-                    <Preview item={item} />
-                    <button
-                      className="expand icon"
-                      aria-label={"放大预览" + title}
-                      onClick={open}
-                    >
-                      <Maximize2 />
-                    </button>
-                  </div>
-                )}
+                <Clip
+                  item={item}
+                  list={list}
+                  open={open}
+                  autoplay={autoplay}
+                  suspended={hidden || !!detail || guide}
+                />
                 <div className="meta">
                   <button className="title" onClick={open}>
                     <strong>{title}</strong>
