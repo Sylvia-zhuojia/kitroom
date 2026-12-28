@@ -1,7 +1,6 @@
 import { StrictMode, useState, useEffect, useRef, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
 import {
-  Heart,
   Sparkle,
   FileDown,
   Sparkles,
@@ -528,12 +527,7 @@ function App() {
             className="brand"
             onClick={() => view(false)}
           >
-            <img
-              src={asset("rabbit-profile-avatar.webp")}
-              width={49}
-              height={49}
-              alt=""
-            />
+            <img src={asset("rabbit-line.png")} width={49} height={49} alt="" />
             兔不乖
           </button>
           <nav aria-label="主导航">
@@ -580,20 +574,14 @@ function App() {
       <main className="shell">
         <section className="heading">
           <div className="rabbit-scene">
-            <span className="keycap" aria-hidden="true">
-              <CodeXml />
-            </span>
-            <span className="keycap" aria-hidden="true">
-              <Heart />
-            </span>
             <Sparkle aria-hidden="true" />
             <Sparkle aria-hidden="true" />
             <img
               className="mascot"
-              src={asset("rabbit-profile.webp")}
-              alt="兔不乖面朝左侧蹲坐，长耳向后舒展，露出粉色小翅膀和爱心尾巴"
-              width={640}
-              height={760}
+              src={asset("rabbit-line.png")}
+              alt="兔不乖的侧脸线稿，长耳向后舒展"
+              width={1254}
+              height={1254}
               fetchPriority="high"
             />
           </div>

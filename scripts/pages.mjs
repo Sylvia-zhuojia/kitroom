@@ -35,14 +35,7 @@ const header = [
 ].join("\n");
 const html = read("site/index.html").replace("<title>", header + "\n<title>");
 writeFileSync("site/index.html", html);
-for (const path of [
-  "landscapes",
-  "clips",
-  "rabbit-profile-icon.png",
-  "rabbit-profile-avatar.webp",
-  "rabbit-profile.webp",
-  "kitroom.zip",
-])
+for (const path of ["landscapes", "clips", "rabbit-line.png", "kitroom.zip"])
   cpSync("public/" + path, "site/" + path, { recursive: true });
 writeFileSync(
   "site/THIRD_PARTY_NOTICES.txt",
