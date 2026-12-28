@@ -529,7 +529,7 @@ function App() {
             onClick={() => view(false)}
           >
             <img
-              src={asset("rabbit-avatar.webp")}
+              src={asset("rabbit-profile-avatar.webp")}
               width={49}
               height={49}
               alt=""
@@ -590,10 +590,10 @@ function App() {
             <Sparkle aria-hidden="true" />
             <img
               className="mascot"
-              src={asset("rabbit-seated.webp")}
-              alt="兔不乖并拢前爪蹲坐，一只长耳垂下，另一只向上弯起"
-              width={720}
-              height={751}
+              src={asset("rabbit-profile.webp")}
+              alt="兔不乖面朝左侧蹲坐，长耳向后舒展，露出粉色小翅膀和爱心尾巴"
+              width={640}
+              height={760}
               fetchPriority="high"
             />
           </div>

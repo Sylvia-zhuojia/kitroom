@@ -54,9 +54,9 @@ const files = [
   ".gitignore",
   "Kitroom-prompts.md",
   "docs/preview.png",
-  "public/rabbit-icon.png",
-  "public/rabbit-avatar.webp",
-  "public/rabbit-seated.webp",
+  "public/rabbit-profile-icon.png",
+  "public/rabbit-profile-avatar.webp",
+  "public/rabbit-profile.webp",
   "licenses/character.txt",
   "licenses/photos.txt",
 ];

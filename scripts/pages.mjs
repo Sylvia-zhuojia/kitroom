@@ -38,9 +38,9 @@ writeFileSync("site/index.html", html);
 for (const path of [
   "landscapes",
   "clips",
-  "rabbit-icon.png",
-  "rabbit-avatar.webp",
-  "rabbit-seated.webp",
+  "rabbit-profile-icon.png",
+  "rabbit-profile-avatar.webp",
+  "rabbit-profile.webp",
   "kitroom.zip",
 ])
   cpSync("public/" + path, "site/" + path, { recursive: true });

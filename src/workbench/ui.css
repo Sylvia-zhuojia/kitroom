@@ -296,7 +296,8 @@ footer a:hover,
   content: "";
   position: absolute;
   bottom: 0;
-  width: 58cqh;
+  transform: translateX(-10cqh);
+  width: 62cqh;
   height: 5cqh;
   background: radial-gradient(ellipse, #9c456f52, transparent 70%);
 }
@@ -361,13 +362,13 @@ footer a:hover,
 }
 @container (aspect-ratio < 9/5) {
   .keycap {
-    right: calc(50% + 40cqh);
+    right: calc(50% + 44cqh);
     top: 12%;
     width: 23cqh;
     height: 20cqh;
   }
   .keycap + .keycap {
-    left: calc(50% + 39cqh);
+    left: calc(50% + 42cqh);
     width: 18cqh;
     height: 17cqh;
   }
