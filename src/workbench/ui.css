@@ -138,6 +138,7 @@ footer a,
 .brand img {
   width: 49px;
   height: auto;
+  filter: saturate(1.65) brightness(0.86) drop-shadow(0 0 0 #bd3663);
   transition: transform 0.25s ease;
 }
 .brand:hover img {
@@ -286,13 +287,15 @@ footer a:hover,
 }
 .mascot {
   position: absolute;
-  height: 94%;
+  height: 104%;
   width: 100%;
   object-fit: contain;
+  filter: saturate(1.45) brightness(0.91) drop-shadow(0 0 0 #cf587b85);
 }
 .dark .brand img,
 .dark .mascot {
-  filter: invert(1);
+  filter: contrast(0.65) brightness(1.18) saturate(1.8)
+    drop-shadow(0 0 0 #ffbed8);
 }
 .rabbit-scene > svg {
   position: absolute;

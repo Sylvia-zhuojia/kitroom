@@ -527,7 +527,7 @@ function App() {
             className="brand"
             onClick={() => view(false)}
           >
-            <img src={asset("rabbit-line.png")} width={49} height={49} alt="" />
+            <img src={asset("rabbit-pink.png")} width={49} height={49} alt="" />
             兔不乖
           </button>
           <nav aria-label="主导航">
@@ -578,8 +578,8 @@ function App() {
             <Sparkle aria-hidden="true" />
             <img
               className="mascot"
-              src={asset("rabbit-line.png")}
-              alt="兔不乖的侧脸线稿，长耳向后舒展"
+              src={asset("rabbit-pink.png")}
+              alt="水光粉色的兔不乖侧脸，长耳向后舒展"
               width={1254}
               height={1254}
               fetchPriority="high"

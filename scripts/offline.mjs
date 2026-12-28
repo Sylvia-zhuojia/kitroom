@@ -8,7 +8,7 @@ const css = html.match(/<link [^>]*href="\.\/([^"]+\.css)"[^>]*>/);
 if (!js || !css) throw Error("Expected one script and one stylesheet");
 const code = bytes(js[1]).toString();
 const embedded = {
-  "rabbit-line.png": data("rabbit-line.png", "image/png"),
+  "rabbit-pink.png": data("rabbit-pink.png", "image/png"),
   "kitroom.zip": data("kitroom.zip", "application/zip"),
   notices: bytes("THIRD_PARTY_NOTICES.txt").toString(),
 };
@@ -32,7 +32,7 @@ html = html.replace(
     "</script></head>",
 );
 html = html
-  .replace("./rabbit-line.png", embedded["rabbit-line.png"])
+  .replace("./rabbit-pink.png", embedded["rabbit-pink.png"])
   .replace(css[0], () => "<style>" + bytes(css[1]) + "</style>")
   .replace(
     js[0],
