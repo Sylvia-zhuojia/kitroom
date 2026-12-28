@@ -9,8 +9,6 @@ import {
   BookOpen,
   Layers,
   Star,
-  Moon,
-  Sun,
   Download,
   Search,
   X,
@@ -463,7 +461,6 @@ function App() {
     document.addEventListener("visibilitychange", update);
     return () => document.removeEventListener("visibilitychange", update);
   }, []);
-  const [dark, setDark] = useSaved("dark", false);
   const [list, setList] = useSaved("list", false);
   const [stars, save] = useSaved<string[]>("stars", []);
   const [favorites, showStars] = useState(false);
@@ -516,10 +513,9 @@ function App() {
         .toLowerCase()
         .includes(query.trim().toLowerCase()),
   );
-  const Theme = dark ? Sun : Moon;
   return (
-    <div className={"workspace" + (dark ? " dark" : "")}>
-      <Toaster theme={dark ? "dark" : "light"} position="bottom-center" />
+    <div className="workspace">
+      <Toaster theme="light" position="bottom-center" />
       <div className="top">
         <div className="shell">
           <button
@@ -544,13 +540,6 @@ function App() {
               使用指南
             </button>
           </nav>
-          <button
-            className="icon theme"
-            aria-label={dark ? "切换浅色模式" : "切换深色模式"}
-            onClick={() => setDark(!dark)}
-          >
-            <Theme />
-          </button>
           <button
             className="export"
             disabled={!visible.length}

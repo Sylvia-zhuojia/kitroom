@@ -1,3 +1,6 @@
+:root {
+  color-scheme: only light;
+}
 * {
   box-sizing: border-box;
 }
@@ -30,20 +33,6 @@ body:has(dialog[open]) {
   min-height: 100vh;
   background: var(--bg);
   color: var(--ink);
-}
-.dark {
-  --bg: #18141c;
-  --card: #241f29;
-  --ink: #fff6fb;
-  --dim: #d5c4d5;
-  --muted: #baabbf;
-  --line: #3d3341;
-  --primary: #ff91b5;
-  --tone: #4a293c;
-  --hover: #362b39;
-  --hero: #342332;
-  --rose: #522a40;
-  --rule: #f899c21a;
 }
 :where(button, input) {
   font: inherit;
@@ -209,7 +198,7 @@ footer a:hover,
   width: 18px;
   height: 18px;
 }
-.theme {
+.export {
   margin-left: auto;
 }
 .download,
@@ -291,11 +280,6 @@ footer a:hover,
   width: 100%;
   object-fit: contain;
   filter: saturate(1.45) brightness(0.91) drop-shadow(0 0 0 #cf587b85);
-}
-.dark .brand img,
-.dark .mascot {
-  filter: contrast(0.65) brightness(1.18) saturate(1.8)
-    drop-shadow(0 0 0 #ffbed8);
 }
 .rabbit-scene > svg {
   position: absolute;
@@ -502,9 +486,6 @@ article:focus-within {
 .watch video {
   pointer-events: none;
 }
-.dark .watch {
-  filter: brightness(0.85);
-}
 .canvas {
   height: clamp(216px, 17.2vw, 245px);
   display: grid;
@@ -549,9 +530,6 @@ article:focus-within {
 }
 .Tooltip {
   --tint: #ffefd8;
-}
-.dark .canvas {
-  background-color: color-mix(in srgb, var(--tint) 68%, #151620);
 }
 .expand,
 .clip-toggle.icon {
